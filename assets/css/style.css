@@ -30,6 +30,20 @@ header {
     border-bottom: 1px solid var(--border-color);
 }
 
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.logo img {
+    display: block;
+    height: 36px;
+    width: auto;
+}
+
 nav {
     max-width: 1000px;
     margin: 0 auto;
