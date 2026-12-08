@@ -150,6 +150,42 @@ nav ul a:hover:not(.active)::after {
     opacity: 0.4;
 }
 
+/* Bouton hamburger (caché sur grand écran) */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--accent-gradient);
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
 /* ===== Contenu principal ===== */
 main {
     flex: 1;
@@ -329,17 +365,47 @@ main a:not(.btn):hover {
     background: var(--accent-color);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 680px) {
     nav {
-        justify-content: center;
+        position: relative;
+        justify-content: space-between;
     }
+
+    .nav-toggle {
+        display: flex;
+    }
+
     nav ul {
-        justify-content: center;
-        gap: 0.4rem 1.1rem;
+        display: none;
+        flex-direction: column;
+        gap: 0.2rem;
+        width: 100%;
+        margin-top: 0.6rem;
+        padding: 0.9rem 1.2rem;
+        background: rgba(21, 27, 38, 0.98);
+        border-left: 2px solid var(--accent-color);
+        border-image: linear-gradient(180deg, var(--accent-color), var(--accent-2)) 1;
+        clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
     }
+
+    nav ul.is-open {
+        display: flex;
+    }
+
+    nav ul a {
+        display: block;
+        padding: 0.55rem 0;
+    }
+
+    .nav-hex,
+    nav ul a::after {
+        display: none !important;
+    }
+
     #hero {
         padding: 3rem 1.5rem 6rem;
     }
+
     #hero::before {
         width: 80px;
         height: 80px;
@@ -350,7 +416,7 @@ main a:not(.btn):hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    nav ul a, nav ul a::after, .btn { transition: none; }
+    nav ul a, nav ul a::after, .btn, .nav-toggle span { transition: none; }
 }
 
 /* Pied de page */

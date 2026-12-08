@@ -4,31 +4,77 @@
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     html.classList.add('js');
 
-    /* ---------- 1. Hexagone glissant dans le menu ---------- */
+    /* ---------- 1. Hexagone glissant dans le menu + navigation active + menu hamburger ---------- */
     const menu = document.querySelector('header nav ul');
-    const activeLink = menu && menu.querySelector('a.active');
-    if (menu && activeLink) {
+    let activeLink = menu && menu.querySelector('a.active');
+    if (menu) {
         const hex = document.createElement('span');
         hex.className = 'nav-hex no-anim';
         hex.setAttribute('aria-hidden', 'true');
         menu.append(hex);
+
         const moveTo = (link) => {
+            if (!link) return;
             const x = link.offsetLeft + link.offsetWidth / 2 - 4;
             const y = link.offsetTop + link.offsetHeight + 2;
             hex.style.transform = `translate(${x}px, ${y}px)`;
             hex.classList.toggle('is-away', link !== activeLink);
         };
-        moveTo(activeLink);
-        requestAnimationFrame(() => hex.classList.remove('no-anim'));
+
+        const setActiveLink = (link) => {
+            if (!link) return;
+            menu.querySelectorAll('a').forEach((a) => {
+                const isTarget = a === link;
+                a.classList.toggle('active', isTarget);
+                if (isTarget) a.setAttribute('aria-current', 'page');
+                else a.removeAttribute('aria-current');
+            });
+            activeLink = link;
+            moveTo(activeLink);
+        };
+
+        if (activeLink) {
+            moveTo(activeLink);
+            requestAnimationFrame(() => hex.classList.remove('no-anim'));
+        }
+
         menu.querySelectorAll('a').forEach((link) => {
             link.addEventListener('mouseenter', () => moveTo(link));
             link.addEventListener('focus', () => moveTo(link));
+            link.addEventListener('click', () => setActiveLink(link));
         });
+
         menu.addEventListener('mouseleave', () => moveTo(activeLink));
         menu.addEventListener('focusout', (e) => {
             if (!menu.contains(e.relatedTarget)) moveTo(activeLink);
         });
         window.addEventListener('resize', () => moveTo(activeLink));
+    }
+
+    const navToggle = document.querySelector('.nav-toggle');
+    if (navToggle && menu) {
+        const setMenuOpen = (open) => {
+            navToggle.setAttribute('aria-expanded', String(open));
+            navToggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+            menu.classList.toggle('is-open', open);
+        };
+
+        navToggle.addEventListener('click', () => {
+            const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+            setMenuOpen(!isOpen);
+        });
+
+        menu.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') setMenuOpen(false);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('header nav')) setMenuOpen(false);
+        });
     }
 
     /* ---------- Ciel étoilé (léger) ----------
@@ -159,7 +205,6 @@
     }
     sizeFx();
 
-    /* --- Le vaisseau --- */
     /* --- Le vaisseau (Design furtif Flexarion) --- */
     const shipTrack = document.createElement('div');
     shipTrack.className = 'ship-track';
@@ -226,11 +271,11 @@
     scene.append(shipTrack);
     const shield = shipTrack.querySelector('.ship-shield');
 
-    const ship = { x: 0, y: 0, w: 150, h: 56, angle: 0, speed: 90, targetSpeed: 90, cooldown: 1,
+    const ship = { x: 0, y: 0, w: 170, h: 66, angle: 0, speed: 90, targetSpeed: 90, cooldown: 1,
                    tx: 0, ty: 0, retarget: 0, phase: Math.random() * 10 };
     function shipSize() {
-    ship.w = window.innerWidth < 700 ? 105 : 170;
-    ship.h = ship.w * 70 / 180;
+        ship.w = window.innerWidth < 700 ? 105 : 170;
+        ship.h = ship.w * 70 / 180;
     }
     // Choisit un nouveau point de passage au hasard, dans la zone visible
     function newWaypoint() {
@@ -246,15 +291,15 @@
     ship.angle = (Math.random() - 0.5) * 1.2;
     newWaypoint();
 
-    /* --- Les astéroïdes --- */
+    /* --- Les astéroïdes (densité augmentée pour multiplier les collisions) --- */
     const SHAPES = [
         '50,4 74,10 92,30 96,56 84,82 58,96 30,92 10,74 4,48 14,22 32,8',
         '46,6 70,4 90,20 94,46 88,70 70,90 42,96 18,84 6,60 10,32 26,14',
         '54,2 80,14 98,38 90,66 76,88 48,98 22,90 6,66 2,38 20,14'
     ];
     const asteroids = [];
-    const maxAsteroids = () => (window.innerWidth < 700 ? 4 : 7);
-    let spawnTimer = 2;
+    const maxAsteroids = () => (window.innerWidth < 700 ? 10 : 18);
+    let spawnTimer = 0.7;
 
     function createAsteroid(x, y, vx, vy, r, immune = 0) {
         const el = document.createElement('div');
@@ -276,32 +321,39 @@
     }
 
     function overlaps(x, y, r) {
-        return asteroids.some((a) => Math.hypot(a.x - x, a.y - y) < a.r + r + 30);
+        return asteroids.some((a) => Math.hypot(a.x - x, a.y - y) < a.r + r + 8);
     }
 
-    // Arrive depuis un bord de l'écran, en direction de l'intérieur
+    // Arrive depuis un bord de l'écran, souvent vers une zone peuplée pour favoriser les collisions
     function spawnFromEdge() {
         const W = window.innerWidth, H = window.innerHeight;
-        const r = 11 + Math.random() * 22;
-        for (let tries = 0; tries < 6; tries++) {
+        const r = 12 + Math.random() * 22;
+        for (let tries = 0; tries < 8; tries++) {
             const side = Math.floor(Math.random() * 4);
             const x = side === 0 ? -r - 20 : side === 1 ? W + r + 20 : Math.random() * W;
             const y = side === 2 ? -r - 20 : side === 3 ? H + r + 20 : Math.random() * H;
             if (overlaps(x, y, r)) continue;
-            const tx = W * (0.2 + Math.random() * 0.6), ty = H * (0.2 + Math.random() * 0.6);
-            const speed = 18 + Math.random() * 30;
+            let tx = W * (0.25 + Math.random() * 0.5);
+            let ty = H * (0.25 + Math.random() * 0.5);
+            if (asteroids.length > 0 && Math.random() < 0.65) {
+                const ref = asteroids[Math.floor(Math.random() * asteroids.length)];
+                tx = ref.x + ref.vx * 1.5;
+                ty = ref.y + ref.vy * 1.5;
+            }
+            const speed = 26 + Math.random() * 38;
             const d = Math.hypot(tx - x, ty - y) || 1;
             createAsteroid(x, y, (tx - x) / d * speed, (ty - y) / d * speed, r);
             return;
         }
     }
 
-    // Au chargement, quelques astéroïdes sont déjà à l'écran
-    for (let i = 0; i < maxAsteroids() - 2; i++) {
-        const r = 11 + Math.random() * 22;
+    // Au chargement, un essaim d'astéroïdes est déjà présent à l'écran
+    const initialCount = maxAsteroids() - 2;
+    for (let i = 0; i < initialCount; i++) {
+        const r = 12 + Math.random() * 22;
         const x = Math.random() * window.innerWidth, y = Math.random() * window.innerHeight;
         if (overlaps(x, y, r)) continue;
-        const angle = Math.random() * Math.PI * 2, speed = 15 + Math.random() * 25;
+        const angle = Math.random() * Math.PI * 2, speed = 22 + Math.random() * 36;
         createAsteroid(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, r);
     }
 
@@ -458,11 +510,11 @@
             if (b.life <= 0 || b.x > W + 50 || b.x < -50 || b.y < -50 || b.y > H + 50) bullets.splice(i, 1);
         }
 
-        // Nouveaux astéroïdes
+        // Nouveaux astéroïdes (cadence soutenue pour garder l'essaim actif)
         spawnTimer -= dt;
         if (spawnTimer <= 0 && asteroids.length < maxAsteroids()) {
             spawnFromEdge();
-            spawnTimer = 1.5 + Math.random() * 2.5;
+            spawnTimer = 0.65 + Math.random() * 1.1;
         }
 
         // Rendu des éléments : uniquement des transform

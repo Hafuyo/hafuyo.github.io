@@ -14,12 +14,20 @@
     <header>
         <nav aria-label="Navigation principale">
             <a href="index.html" class="logo">
-            <img src="assets/img/favicon.png" alt="Logo Flexarion">
-            <span>Flexarion</span>
-        </a>
-            <ul>
-                <li><a href="index.html">Accueil</a></li>
-                <li><a href="studio.html" class="active" aria-current="page">Le Studio</a></li>
+                <img src="assets/img/favicon.png" alt="Logo Flexarion">
+                <span>Flexarion</span>
+            </a>
+
+            <!-- Bouton hamburger mobile -->
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Ouvrir le menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul id="main-menu">
+                <li><a href="index.html" class="active" aria-current="page">Accueil</a></li>
+                <li><a href="studio.html">Le Studio</a></li>
                 <li><a href="jeu.html">Notre Jeu</a></li>
                 <li><a href="contact.html">Contact & Presse</a></li>
             </ul>
