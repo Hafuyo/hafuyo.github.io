@@ -7,6 +7,7 @@
     <meta name="description" content="Découvrez l'histoire de Flexarion, notre équipe de développeurs passionnés de science-fiction et nos locaux basés à Aix-en-Provence.">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <script src="assets/js/main.js" defer></script>
 </head>
 <body>
 
@@ -64,8 +65,80 @@
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Flexarion Studio — Aix-en-Provence. Tous droits réservés.</p>
+    <footer class="site-footer">
+        <!-- Horizon planétaire : image vectorielle intégrée, aucun fichier externe -->
+        <svg class="footer-horizon" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+                <linearGradient id="horizon-glow" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0" stop-color="#38bdf8" stop-opacity="0"/>
+                    <stop offset=".5" stop-color="#38bdf8" stop-opacity="1"/>
+                    <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="horizon-fill" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#38bdf8" stop-opacity=".18"/>
+                    <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+            <path d="M0 120 Q600 -20 1200 120 Z" fill="url(#horizon-fill)"/>
+            <path d="M0 120 Q600 -20 1200 120" fill="none" stroke="url(#horizon-glow)" stroke-width="2"/>
+        </svg>
+
+        <svg class="footer-planet" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <defs>
+                <radialGradient id="planet-body" cx="35%" cy="30%" r="75%">
+                    <stop offset="0" stop-color="#7dd3fc"/>
+                    <stop offset=".55" stop-color="#1e3a5f"/>
+                    <stop offset="1" stop-color="#0b0e14"/>
+                </radialGradient>
+            </defs>
+            <ellipse cx="100" cy="100" rx="95" ry="22" fill="none" stroke="#38bdf8" stroke-opacity=".35" stroke-width="3" transform="rotate(-18 100 100)"/>
+            <circle cx="100" cy="100" r="58" fill="url(#planet-body)"/>
+            <path d="M5 100 A95 22 0 0 0 195 100" fill="none" stroke="#38bdf8" stroke-opacity=".6" stroke-width="3" transform="rotate(-18 100 100)"/>
+        </svg>
+
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <img src="assets/img/favicon.png" alt="" width="40" height="40">
+                    <span>Flexarion</span>
+                </a>
+                <p>Studio indépendant de jeux vidéo de science-fiction, à Aix-en-Provence.</p>
+            </div>
+
+            <nav class="footer-col" aria-label="Plan du site">
+                <p class="footer-title">Explorer</p>
+                <ul class="footer-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="studio.html">Le Studio</a></li>
+                    <li><a href="jeu.html">Notre Jeu</a></li>
+                    <li><a href="contact.html">Contact &amp; Presse</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-col">
+                <p class="footer-title">Nous suivre</p>
+                <ul class="social-links">
+                    <li><a href="https://www.youtube.com/@FlexarionAix" target="_blank" rel="noopener noreferrer" aria-label="YouTube Flexarion">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.87.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
+                    </a></li>
+                    <li><a href="https://x.com/flexarionaix" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) Flexarion">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zM17.61 20.64h2.04L6.49 3.24H4.3z"/></svg>
+                    </a></li>
+                    <li><a href="https://www.tiktok.com/@flexarionaix" target="_blank" rel="noopener noreferrer" aria-label="TikTok Flexarion">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                    </a></li>
+                    <li><a href="https://www.reddit.com/user/flexarionaix/" target="_blank" rel="noopener noreferrer" aria-label="Reddit Flexarion">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14.5" rx="8" ry="6"/><circle cx="19.5" cy="10.5" r="2.2"/><circle cx="4.5" cy="10.5" r="2.2"/><circle cx="17.5" cy="3.5" r="1.8"/><path d="M12 8.5l1.4-5.2 4 .9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle class="cut" cx="9" cy="13.5" r="1.3"/><circle class="cut" cx="15" cy="13.5" r="1.3"/><path class="cut-line" d="M9 17c1.8 1.2 4.2 1.2 6 0"/></svg>
+                    </a></li>
+                </ul>
+                <a class="footer-mail" href="mailto:presse@flexarion-studio.fr">presse@flexarion-studio.fr</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Flexarion Studio — Aix-en-Provence. Tous droits réservés.</p>
+            <p class="footer-status"><span class="status-dot" aria-hidden="true"></span>Signal émis depuis 43,53° N · 5,45° E</p>
+        </div>
     </footer>
 
 </body>

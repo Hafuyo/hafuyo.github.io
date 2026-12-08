@@ -1,14 +1,16 @@
 /* Styles spécifiques à la page contact */
 .contact-form {
-    background-color: var(--card-bg);
-    padding: 2rem;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
+    position: relative;
     max-width: 600px;
+    margin-top: 1.5rem;
+    padding: 2rem;
+    background-color: var(--card-bg);
+    border-left: 2px solid var(--accent-color);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
 }
 
 .form-group {
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.3rem;
 }
 
 .form-group label {
@@ -20,10 +22,23 @@
 .form-group input,
 .form-group textarea {
     width: 100%;
-    padding: 0.7rem;
-    border-radius: 4px;
+    padding: 0.75rem;
     border: 1px solid var(--border-color);
+    border-radius: 2px;
     background-color: var(--bg-color);
     color: var(--text-color);
-    font-family: inherit;
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #64748b;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
 }

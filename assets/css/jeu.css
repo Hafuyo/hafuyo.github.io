@@ -1,21 +1,36 @@
-/* Styles spécifiques à la page du jeu phare */
+/* Styles spécifiques à la page du jeu */
 .visuel-placeholder img {
+    display: block;
     width: 100%;
     max-height: 450px;
     object-fit: cover;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-    margin-top: 1rem;
+    margin-top: 1.5rem;
+    clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 40px 100%, 0 calc(100% - 40px));
 }
 
+/* Fiche technique façon console de bord */
 .info-list {
     list-style: none;
+    max-width: 600px;
     background-color: var(--card-bg);
-    padding: 1.5rem;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
+    padding: 0.5rem 1.6rem;
+    border-left: 2px solid var(--accent-color);
 }
 
 .info-list li {
-    margin-bottom: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.3rem 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.info-list li:last-child {
+    border-bottom: none;
+}
+
+.info-list strong {
+    color: var(--text-muted);
+    font-weight: 500;
 }
