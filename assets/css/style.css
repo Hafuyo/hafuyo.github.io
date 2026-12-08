@@ -1,10 +1,14 @@
+/* ===== Flexarion — thème « horizon planétaire » ===== */
 :root {
     --bg-color: #0b0e14;
+    --bg-deep: #0a1422;
     --text-color: #e2e8f0;
     --text-muted: #94a3b8;
     --accent-color: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.5);
     --card-bg: #151b26;
     --border-color: #1e293b;
+    --cut: 18px; /* coin biseauté, écho des hexagones du footer */
 }
 
 * {
@@ -15,19 +19,59 @@
 
 body {
     font-family: system-ui, -apple-system, sans-serif;
-    background-color: var(--bg-color);
     color: var(--text-color);
     line-height: 1.6;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    /* Même ciel étoilé que le footer, fixe pendant le défilement */
+    background:
+        radial-gradient(1px 1px at 8% 12%, #fff7, transparent),
+        radial-gradient(1px 1px at 22% 55%, #fff5, transparent),
+        radial-gradient(1.5px 1.5px at 37% 22%, #fff8, transparent),
+        radial-gradient(1px 1px at 54% 68%, #fff4, transparent),
+        radial-gradient(1px 1px at 71% 35%, #fff6, transparent),
+        radial-gradient(1.5px 1.5px at 86% 78%, #fff7, transparent),
+        radial-gradient(1px 1px at 94% 15%, #fff5, transparent),
+        linear-gradient(180deg, var(--bg-color) 0%, var(--bg-color) 60%, var(--bg-deep) 100%);
+    background-attachment: fixed;
 }
 
-/* Navigation */
+:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+/* ===== En-tête ===== */
 header {
-    background-color: var(--card-bg);
+    position: sticky;
+    top: 0;
+    z-index: 10;
     padding: 1rem 5%;
-    border-bottom: 1px solid var(--border-color);
+    background: rgba(11, 14, 20, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Ligne d'horizon lumineuse, la même qui ouvre le footer */
+header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+}
+
+nav {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
 .logo {
@@ -42,67 +86,91 @@ header {
     display: block;
     height: 36px;
     width: auto;
-}
-
-nav {
-    max-width: 1000px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
+    filter: drop-shadow(0 0 8px var(--accent-glow));
 }
 
 nav .logo {
     font-size: 1.5rem;
-    font-weight: bold;
-    color: var(--accent-color);
-    text-decoration: none;
+    color: var(--text-color);
     letter-spacing: 1px;
 }
 
 nav ul {
     list-style: none;
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.6rem;
 }
 
-nav a {
-    color: var(--text-color);
+nav ul a {
+    position: relative;
+    display: inline-block;
+    padding: 0.3rem 0;
+    color: var(--text-muted);
     text-decoration: none;
     transition: color 0.2s;
 }
 
-nav a:hover, nav a.active {
+/* Petit hexagone sous le lien actif */
+nav ul a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -0.45rem;
+    width: 8px;
+    height: 9px;
+    translate: -50% 0;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: var(--accent-color);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+nav ul a:hover {
+    color: var(--text-color);
+}
+
+nav ul a.active {
     color: var(--accent-color);
 }
 
-/* Contenu principal */
+nav ul a.active::after,
+nav ul a:hover::after {
+    opacity: 1;
+}
+
+nav ul a:hover:not(.active)::after {
+    opacity: 0.4;
+}
+
+/* ===== Contenu principal ===== */
 main {
     flex: 1;
     width: 100%;
     max-width: 1000px;
-    margin: 3rem auto;
+    margin: 3.5rem auto;
     padding: 0 5%;
 }
 
 section {
-    margin-bottom: 3.5rem;
+    margin-bottom: 4rem;
 }
 
 h1 {
-    font-size: 2.4rem;
+    font-size: clamp(2rem, 5vw, 2.9rem);
     color: var(--accent-color);
     margin-bottom: 1rem;
-    line-height: 1.2;
+    line-height: 1.15;
+    text-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
 }
 
+/* Barre lumineuse à gauche, comme les titres du footer */
 h2 {
     font-size: 1.7rem;
-    margin-bottom: 1rem;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 0.4rem;
+    margin-bottom: 1.2rem;
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--accent-color);
+    line-height: 1.2;
 }
 
 h3 {
@@ -113,6 +181,17 @@ h3 {
 
 p {
     margin-bottom: 1rem;
+    max-width: 70ch;
+}
+
+main a:not(.btn) {
+    color: var(--accent-color);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+}
+
+main a:not(.btn):hover {
+    text-decoration-thickness: 2px;
 }
 
 .subtitle {
@@ -120,26 +199,81 @@ p {
     color: var(--text-muted);
 }
 
-/* Boutons */
+/* ===== Hero d'accueil : une planète se lève à l'horizon ===== */
+#hero {
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 2.5rem 7rem;
+    background: linear-gradient(180deg, var(--card-bg), var(--bg-color));
+    clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 40px 100%, 0 calc(100% - 40px));
+}
+
+#hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+#hero p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 48ch;
+}
+
+/* La planète */
+#hero::before {
+    content: "";
+    position: absolute;
+    right: 6%;
+    top: 2.5rem;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #7dd3fc, #1e3a5f 55%, var(--bg-color));
+    box-shadow: 0 0 60px rgba(56, 189, 248, 0.25);
+    opacity: 0.85;
+}
+
+/* L'horizon courbe en bas du hero */
+#hero::after {
+    content: "";
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: -260px;
+    height: 320px;
+    border-radius: 50%;
+    border-top: 2px solid var(--accent-color);
+    background: radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.2), transparent 60%);
+    box-shadow: 0 -8px 30px rgba(56, 189, 248, 0.25);
+}
+
+/* ===== Boutons : bouts biseautés façon hexagone ===== */
 .btn {
     display: inline-block;
     margin-top: 0.5rem;
-    padding: 0.75rem 1.5rem;
+    padding: 0.8rem 1.9rem;
     background-color: var(--accent-color);
-    color: #0b0e14;
+    color: var(--bg-color);
     font-weight: bold;
     text-decoration: none;
     border: none;
-    border-radius: 5px;
     cursor: pointer;
     font-size: 1rem;
+    clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
+    transition: background-color 0.2s;
 }
 
 .btn:hover {
-    opacity: 0.9;
+    background-color: #7dd3fc;
 }
 
-/* Grilles et Cartes (Équipe & Mécaniques) */
+/* Le clip-path masque l'outline : on change la couleur à la place */
+.btn:focus-visible {
+    outline: none;
+    background-color: var(--text-color);
+}
+
+/* ===== Cartes : coin supérieur droit biseauté ===== */
 .grid-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -148,77 +282,326 @@ p {
 }
 
 .card {
+    position: relative;
     background-color: var(--card-bg);
-    padding: 1.5rem;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
+    padding: 1.6rem;
+    border-left: 2px solid var(--border-color);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+
+/* Le triangle lumineux qui souligne la coupe */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--cut);
+    height: var(--cut);
+    background: linear-gradient(225deg, transparent 50%, var(--accent-color) 50%);
+}
+
+.card p {
+    max-width: none;
 }
 
 .card .role {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     font-size: 0.9rem;
     color: var(--text-muted);
-    font-style: italic;
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.9rem;
 }
 
-/* Visuels et Listes */
-.visuel-placeholder img {
-    width: 100%;
-    max-height: 450px;
-    object-fit: cover;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-    margin-top: 1rem;
+.card .role::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 9px;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: var(--accent-color);
 }
 
-.info-list {
-    list-style: none;
-    background-color: var(--card-bg);
-    padding: 1.5rem;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
+@media (max-width: 600px) {
+    nav {
+        justify-content: center;
+    }
+    nav ul {
+        justify-content: center;
+        gap: 0.4rem 1.1rem;
+    }
+    #hero {
+        padding: 3rem 1.5rem 6rem;
+    }
+    #hero::before {
+        width: 80px;
+        height: 80px;
+        top: 1.2rem;
+        right: 1.2rem;
+        opacity: 0.5;
+    }
 }
 
-.info-list li {
-    margin-bottom: 0.5rem;
-}
-
-/* Formulaire de contact */
-.contact-form {
-    background-color: var(--card-bg);
-    padding: 2rem;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-    max-width: 600px;
-}
-
-.form-group {
-    margin-bottom: 1.2rem;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 0.4rem;
-    font-weight: 500;
-}
-
-.form-group input,
-.form-group textarea {
-    width: 100%;
-    padding: 0.7rem;
-    border-radius: 4px;
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    font-family: inherit;
+@media (prefers-reduced-motion: reduce) {
+    nav ul a, nav ul a::after, .btn { transition: none; }
 }
 
 /* Pied de page */
-footer {
-    background-color: var(--card-bg);
-    text-align: center;
-    padding: 1.5rem;
-    border-top: 1px solid var(--border-color);
+.site-footer {
+    position: relative;
+    overflow: hidden;
+    margin-top: 2rem;
+    padding: 4.5rem 5% 1.5rem;
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
+    background:
+        radial-gradient(1px 1px at 12% 30%, #fff8, transparent),
+        radial-gradient(1px 1px at 28% 70%, #fff6, transparent),
+        radial-gradient(1.5px 1.5px at 47% 45%, #fff9, transparent),
+        radial-gradient(1px 1px at 63% 80%, #fff5, transparent),
+        radial-gradient(1px 1px at 78% 25%, #fff7, transparent),
+        radial-gradient(1.5px 1.5px at 91% 60%, #fff6, transparent),
+        linear-gradient(180deg, var(--bg-color) 0%, #0a1422 100%);
+}
+
+/* L'horizon : la ligne de planète qui coiffe le footer */
+.footer-horizon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    pointer-events: none;
+}
+
+.footer-planet {
+    position: absolute;
+    right: -30px;
+    bottom: -50px;
+    width: 240px;
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.footer-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.2fr;
+    gap: 2.5rem;
+}
+
+.footer-brand .logo {
+    color: var(--text-color);
+    font-size: 1.35rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.8rem;
+}
+
+.footer-brand .logo img {
+    height: 40px;
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
+}
+
+.footer-brand p {
+    max-width: 30ch;
+}
+
+.footer-title {
+    color: var(--text-color);
+    font-weight: 600;
+    margin-bottom: 0.9rem;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--accent-color);
+    line-height: 1.1;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.45rem;
+}
+
+.footer-links a,
+.footer-mail {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s, padding-left 0.2s;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+    color: var(--accent-color);
+    padding-left: 0.35rem;
+}
+
+.footer-mail:hover,
+.footer-mail:focus-visible {
+    color: var(--accent-color);
+}
+
+/* Icônes réseaux en hexagones */
+.social-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.social-links li {
+    transition: filter 0.2s, transform 0.2s;
+}
+
+.social-links a {
+    width: 44px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: var(--border-color);
+    color: var(--text-color);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.social-links svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.social-links .cut { fill: var(--border-color); transition: fill 0.2s; }
+.social-links .cut-line { fill: none; stroke: var(--border-color); stroke-width: 1.3; stroke-linecap: round; transition: stroke 0.2s; }
+
+.social-links li:hover,
+.social-links li:focus-within {
+    transform: translateY(-3px);
+    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.7));
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+    background: var(--accent-color);
+    color: var(--bg-color);
+    outline: none;
+}
+
+.social-links a:hover .cut,
+.social-links a:focus-visible .cut { fill: var(--accent-color); }
+.social-links a:hover .cut-line,
+.social-links a:focus-visible .cut-line { stroke: var(--accent-color); }
+
+.footer-bottom {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 2.5rem auto 0;
+    padding-top: 1.2rem;
+    border-top: 1px dashed var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.85rem;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+.footer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+    animation: pulse 2.4s infinite;
+}
+
+@keyframes pulse {
+    70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+@media (max-width: 720px) {
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .footer-planet {
+        width: 160px;
+        opacity: 0.3;
+    }
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .status-dot { animation: none; }
+    .social-links li, .social-links a, .footer-links a { transition: none; }
+}
+
+/* ===== Animations JavaScript (assets/js/main.js) ===== */
+.star-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Quand le canvas tourne, on retire les étoiles CSS fixes du fond */
+html.js-stars body {
+    background: linear-gradient(180deg, var(--bg-color) 0%, var(--bg-color) 60%, var(--bg-deep) 100%) fixed;
+}
+
+/* La planète du hero suit les variables envoyées par le script */
+#hero::before {
+    transform: translate(calc(var(--px, 0) * 1px), calc(var(--py, 0) * 1px));
+    will-change: transform;
+}
+
+/* Un seul hexagone qui glisse, à la place de celui de chaque lien */
+nav ul {
+    position: relative;
+}
+
+html.js nav ul a::after {
+    display: none;
+}
+
+.nav-hex {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 9px;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: var(--accent-color);
+    pointer-events: none;
+    transition: transform 0.4s cubic-bezier(0.5, 1.6, 0.4, 1), opacity 0.2s;
+}
+
+.nav-hex.is-away {
+    opacity: 0.6;
+}
+
+.nav-hex.no-anim {
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-hex { transition: none; }
 }
