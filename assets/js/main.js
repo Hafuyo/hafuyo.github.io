@@ -685,8 +685,8 @@
     });
 })();
 
-/* ===== Formulaire de contact : envoi via FormSubmit sans quitter la page =====
-   Sans JavaScript, le formulaire reste fonctionnel (envoi classique vers FormSubmit). */
+/* ===== Formulaire de contact : envoi via Web3Forms sans quitter la page =====
+   Sans JavaScript, le formulaire reste fonctionnel (envoi classique vers Web3Forms). */
 (() => {
     const form = document.querySelector('.contact-form');
     if (!form) return;
@@ -706,7 +706,7 @@
         status.className = 'form-status';
         status.textContent = 'Envoi en cours…';
         try {
-            const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+            const res = await fetch(form.action, {
                 method: 'POST',
                 headers: { Accept: 'application/json' },
                 body: new FormData(form)
@@ -716,6 +716,7 @@
             form.reset();
             show('Merci ! Votre message a bien été envoyé, nous vous répondrons rapidement.', 'ok');
         } catch (err) {
+            console.error('Formulaire de contact :', err);
             status.className = 'form-status is-error';
             status.textContent = "L'envoi a échoué. Écrivez-nous directement à ";
             const a = document.createElement('a');
