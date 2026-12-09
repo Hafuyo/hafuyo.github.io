@@ -24,7 +24,7 @@ public class MenuPanel extends JPanel {
         lblArgent.setFont(new Font("Arial", Font.BOLD, 14));
         add(lblArgent);
 
-        JButton btnDifficulte = new JButton("DIFFICULTÉ : " + difficulteChoisie.libelle.toUpperCase());
+        JButton btnDifficulte = new JButton("DIFFICULTE : " + difficulteChoisie.libelle.toUpperCase());
         btnDifficulte.setBounds(centreX - 145, 165, 290, 42);
         btnDifficulte.setBackground(Color.LIGHT_GRAY);
         btnDifficulte.setForeground(Color.BLACK);
@@ -32,11 +32,11 @@ public class MenuPanel extends JPanel {
         btnDifficulte.setFocusPainted(false);
         btnDifficulte.addActionListener(e -> {
             difficulteChoisie = suivant(difficulteChoisie);
-            btnDifficulte.setText("DIFFICULTÉ : " + difficulteChoisie.libelle.toUpperCase());
+            btnDifficulte.setText("DIFFICULTE : " + difficulteChoisie.libelle.toUpperCase());
         });
         add(btnDifficulte);
 
-        JButton btnResolution = new JButton("RÉSOLUTION : " + res.libelle);
+        JButton btnResolution = new JButton("RESOLUTION : " + res.libelle);
         btnResolution.setBounds(centreX - 145, 220, 290, 42);
         btnResolution.setBackground(Color.CYAN);
         btnResolution.setForeground(Color.BLACK);

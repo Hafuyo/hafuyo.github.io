@@ -22,7 +22,7 @@ public class JoueurStats {
                 "Rafale Perforante", "RAFALE_PERFORANTE"
         ));
         VAISSEAUX.add(new VaisseauType(
-                "Cuirassé", 60000, 480, 7, Color.MAGENTA,
+                "Cuirasse", 60000, 480, 7, Color.MAGENTA,
                 "Bombardier Lourd", "BOMBARDIER_LOURD"
         ));
         VAISSEAUX.add(new VaisseauType(
@@ -35,10 +35,10 @@ public class JoueurStats {
         ));
         VAISSEAUX.add(new VaisseauType(
                 "Spectre", 1000000, 5000, 63, Color.PINK,
-                "Rayon Éclair", "TIR_ECLAIR"
+                "Rayon Eclair", "TIR_ECLAIR"
         ));
         VAISSEAUX.add(new VaisseauType(
-                "Léviathan", 2500000, 11000, 127, Color.RED,
+                "Leviathan", 2500000, 11000, 127, Color.RED,
                 "Cataclysme Lent", "OBUS_GEANT"
         ));
 

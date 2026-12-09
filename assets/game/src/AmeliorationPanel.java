@@ -152,11 +152,11 @@ public class AmeliorationPanel extends JPanel {
             labelsUlt[i].setText("Ult (10s) : " + v.nomUlt);
 
             if (JoueurStats.indexVaisseauActif == i) {
-                boutonsAction[i].setText("ÉQUIPÉ");
+                boutonsAction[i].setText("EQUIPE");
                 boutonsAction[i].setBackground(Color.GREEN);
                 boutonsAction[i].setForeground(Color.BLACK);
             } else if (JoueurStats.DEBLOQUES[i]) {
-                boutonsAction[i].setText("ÉQUIPER");
+                boutonsAction[i].setText("EQUIPER");
                 boutonsAction[i].setBackground(Color.CYAN);
                 boutonsAction[i].setForeground(Color.BLACK);
             } else {
@@ -167,7 +167,7 @@ public class AmeliorationPanel extends JPanel {
             }
 
             if (!JoueurStats.DEBLOQUES[i]) {
-                boutonsPalier[i].setText("Palier bloqué");
+                boutonsPalier[i].setText("Palier bloque");
                 boutonsPalier[i].setEnabled(false);
                 boutonsPalier[i].setBackground(Color.DARK_GRAY);
                 boutonsPalier[i].setForeground(Color.GRAY);
