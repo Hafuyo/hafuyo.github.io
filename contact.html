@@ -3,8 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact & Espace Presse | Flexarion Studio</title>
-    <meta name="description" content="Contactez l'équipe de Flexarion à Aix-en-Provence. Accédez à notre kit presse et suivez nos réseaux sociaux.">
+    <title>Contact et presse | Flexarion, studio de jeux vidéo</title>
+    <meta name="description" content="Contactez le studio Flexarion à Aix-en-Provence pour une interview, un partenariat ou une demande presse. Coordonnées et réseaux sociaux.">
+    <link rel="canonical" href="https://hafuyo.github.io/contact.html">
+    <meta name="theme-color" content="#0b0e14">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Flexarion Studio">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Contact et presse | Flexarion, studio de jeux vidéo">
+    <meta property="og:description" content="Contactez le studio Flexarion à Aix-en-Provence pour une interview, un partenariat ou une demande presse. Coordonnées et réseaux sociaux.">
+    <meta property="og:url" content="https://hafuyo.github.io/contact.html">
+    <meta name="twitter:card" content="summary">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/contact.css">
     <link rel="icon" type="image/png" href="assets/img/favicon.png">
@@ -12,48 +21,66 @@
 </head>
 <body>
 
+    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
     <header>
         <nav aria-label="Navigation principale">
             <a href="index.html" class="logo">
-            <img src="assets/img/favicon.png" alt="Logo Flexarion">
-            <span>Flexarion</span>
-        </a>
-            <ul>
+                <img src="assets/img/logo.png" alt="" width="36" height="36">
+                <span>Flexarion</span>
+            </a>
+
+            <!-- Bouton hamburger mobile -->
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Ouvrir le menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul id="main-menu">
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="studio.html">Le Studio</a></li>
                 <li><a href="jeu.html">Notre Jeu</a></li>
-                <li><a href="contact.html" class="active" aria-current="page">Contact & Presse</a></li>
+                <li><a href="contact.html" class="active" aria-current="page">Contact &amp; Presse</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
+    <main id="contenu">
         <section>
             <h1>Contacter Flexarion</h1>
             <p>Une question sur notre studio, une demande d'interview ou un partenariat ? Écrivez-nous directement.</p>
 
-            <form action="#" method="post" class="contact-form">
+            <form action="https://formsubmit.co/flexarion-aix@protonmail.com" method="post" class="contact-form">
+                <!-- Réglages FormSubmit : objet du mail, mise en forme, anti-spam (champ piège invisible) -->
+                <input type="hidden" name="_subject" value="Nouveau message depuis le site Flexarion">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" value="" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+
                 <div class="form-group">
                     <label for="nom">Votre nom ou média</label>
-                    <input type="text" id="nom" name="nom" required placeholder="Ex: Camille Martin">
+                    <input type="text" id="nom" name="nom" autocomplete="name" required placeholder="Ex: Camille Martin">
                 </div>
                 <div class="form-group">
                     <label for="email">Votre adresse e-mail</label>
-                    <input type="email" id="email" name="email" required placeholder="camille@exemple.fr">
+                    <input type="email" id="email" name="email" autocomplete="email" required placeholder="camille@exemple.fr">
                 </div>
                 <div class="form-group">
                     <label for="message">Votre message</label>
                     <textarea id="message" name="message" rows="5" required placeholder="Votre message à l'équipe Flexarion..."></textarea>
                 </div>
                 <button type="submit" class="btn">Envoyer le message</button>
+                <p class="form-status" role="status" aria-live="polite"></p>
+                <p class="form-note">Vos données servent uniquement à répondre à votre message. Elles transitent par le service d'envoi FormSubmit.</p>
             </form>
         </section>
 
         <section>
-            <h2>Espace Presse & Réseaux</h2>
+            <h2>Espace Presse &amp; Réseaux</h2>
             <p><strong>Adresse du studio :</strong> Quartier des Facultés, 13100 Aix-en-Provence, France.</p>
-            <p><strong>Contact presse :</strong> presse@flexarion-studio.fr</p>
-            <!-- Vous ajouterez ici les liens vers vos réseaux sociaux au TD2[cite: 5, 7] -->
+            <p><strong>Contact presse :</strong> <a href="mailto:flexarion-aix@protonmail.com">flexarion-aix@protonmail.com</a></p>
+            <p>Avant de nous écrire, découvrez <a href="studio.html">l'histoire du studio Flexarion</a> et <a href="jeu.html">notre jeu de science-fiction</a>.</p>
+            <!-- Les réseaux sociaux sont dans le pied de page -->
         </section>
     </main>
 
@@ -124,7 +151,7 @@
                         <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14.5" rx="8" ry="6"/><circle cx="19.5" cy="10.5" r="2.2"/><circle cx="4.5" cy="10.5" r="2.2"/><circle cx="17.5" cy="3.5" r="1.8"/><path d="M12 8.5l1.4-5.2 4 .9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle class="cut" cx="9" cy="13.5" r="1.3"/><circle class="cut" cx="15" cy="13.5" r="1.3"/><path class="cut-line" d="M9 17c1.8 1.2 4.2 1.2 6 0"/></svg>
                     </a></li>
                 </ul>
-                <a class="footer-mail" href="mailto:presse@flexarion-studio.fr">presse@flexarion-studio.fr</a>
+                <a class="footer-mail" href="mailto:flexarion-aix@protonmail.com">flexarion-aix@protonmail.com</a>
             </div>
         </div>
 

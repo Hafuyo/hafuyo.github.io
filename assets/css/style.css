@@ -34,6 +34,7 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    min-height: 100dvh;
     /* Même ciel étoilé que le footer, fixe pendant le défilement */
     background:
         radial-gradient(1px 1px at 8% 12%, #fff7, transparent),
@@ -71,7 +72,7 @@ header::after {
     background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
 }
 
-nav {
+header nav {
     max-width: 1000px;
     margin: 0 auto;
     display: flex;
@@ -96,20 +97,20 @@ nav {
     filter: drop-shadow(0 0 8px var(--accent-glow));
 }
 
-nav .logo {
+header nav .logo {
     font-size: 1.5rem;
     color: var(--text-color);
     letter-spacing: 1px;
 }
 
-nav ul {
+header nav ul {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem 1.6rem;
 }
 
-nav ul a {
+header nav ul a {
     position: relative;
     display: inline-block;
     padding: 0.3rem 0;
@@ -119,7 +120,7 @@ nav ul a {
 }
 
 /* Petit hexagone sous le lien actif */
-nav ul a::after {
+header nav ul a::after {
     content: "";
     position: absolute;
     left: 50%;
@@ -133,21 +134,57 @@ nav ul a::after {
     transition: opacity 0.2s;
 }
 
-nav ul a:hover {
+header nav ul a:hover {
     color: var(--text-color);
 }
 
-nav ul a.active {
+header nav ul a.active {
     color: var(--accent-color);
 }
 
-nav ul a.active::after,
-nav ul a:hover::after {
+header nav ul a.active::after,
+header nav ul a:hover::after {
     opacity: 1;
 }
 
-nav ul a:hover:not(.active)::after {
+header nav ul a:hover:not(.active)::after {
     opacity: 0.4;
+}
+
+/* Bouton hamburger (caché sur grand écran) */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--accent-gradient);
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
 }
 
 /* ===== Contenu principal ===== */
@@ -265,6 +302,7 @@ main a:not(.btn):hover {
     text-decoration: none;
     border: none;
     cursor: pointer;
+    font-family: inherit;
     font-size: 1rem;
     clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
     transition: background-color 0.2s;
@@ -329,17 +367,47 @@ main a:not(.btn):hover {
     background: var(--accent-color);
 }
 
-@media (max-width: 600px) {
-    nav {
-        justify-content: center;
+@media (max-width: 680px) {
+    header nav {
+        position: relative;
+        justify-content: space-between;
     }
-    nav ul {
-        justify-content: center;
-        gap: 0.4rem 1.1rem;
+
+    .nav-toggle {
+        display: flex;
     }
+
+    header nav ul {
+        display: none;
+        flex-direction: column;
+        gap: 0.2rem;
+        width: 100%;
+        margin-top: 0.6rem;
+        padding: 0.9rem 1.2rem;
+        background: rgba(21, 27, 38, 0.98);
+        border-left: 2px solid var(--accent-color);
+        border-image: linear-gradient(180deg, var(--accent-color), var(--accent-2)) 1;
+        clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+    }
+
+    header nav ul.is-open {
+        display: flex;
+    }
+
+    header nav ul a {
+        display: block;
+        padding: 0.55rem 0;
+    }
+
+    .nav-hex,
+    header nav ul a::after {
+        display: none !important;
+    }
+
     #hero {
         padding: 3rem 1.5rem 6rem;
     }
+
     #hero::before {
         width: 80px;
         height: 80px;
@@ -350,7 +418,7 @@ main a:not(.btn):hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    nav ul a, nav ul a::after, .btn { transition: none; }
+    header nav ul a, header nav ul a::after, .btn, .nav-toggle span { transition: none; }
 }
 
 /* Pied de page */
@@ -579,14 +647,14 @@ header::after {
     background: linear-gradient(90deg, transparent, var(--accent-color), var(--accent-2), transparent);
 }
 
-nav ul a.active {
+header nav ul a.active {
     background-image: var(--accent-gradient);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 }
 
-nav ul a::after,
+header nav ul a::after,
 .card .role::before {
     background: var(--accent-gradient-diag);
 }
@@ -639,11 +707,11 @@ main {
 }
 
 /* Hexagone glissant du menu (un seul hexagone, déplacé par main.js) */
-nav ul {
+header nav ul {
     position: relative;
 }
 
-html.js nav ul a::after {
+html.js header nav ul a::after {
     display: none;
 }
 
@@ -895,4 +963,101 @@ html.js #hero {
     .btn:hover::after { animation: none; }
     .sky-twinkles span { animation: none; opacity: 0.7; }
     .space-scene, .sky-fx { display: none; }
+}
+
+/* ===== Accessibilité : lien d'évitement (visible au clavier uniquement) ===== */
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 200;
+    padding: 0.7rem 1.2rem;
+    background: var(--accent-color);
+    color: var(--bg-color);
+    font-weight: bold;
+    text-decoration: none;
+    transform: translateY(-120%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+/* ===== Responsive : tablette et téléphone ===== */
+
+/* Tablette (grille à 2 colonnes) : la dernière carte seule occupe toute la ligne */
+@media (min-width: 605px) and (max-width: 920px) {
+    .grid-cards > .card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Écrans tactiles : zones cliquables d'au moins 44 px, sans changer la mise en page */
+@media (pointer: coarse) {
+    header nav .logo,
+    .footer-brand .logo {
+        min-height: 44px;
+    }
+
+    header nav ul a::before {
+        content: "";
+        position: absolute;
+        inset: -0.5rem -0.6rem;
+    }
+
+    .footer-links li {
+        margin-bottom: 0;
+    }
+
+    .footer-links a {
+        display: inline-block;
+        padding: 0.6rem 0;
+    }
+
+    .footer-mail {
+        display: inline-block;
+        padding: 0.6rem 0;
+    }
+}
+
+/* Téléphone */
+@media (max-width: 680px) {
+    main {
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    section {
+        margin-bottom: 3rem;
+    }
+
+    .nav-toggle {
+        width: 44px;
+        height: 44px;
+    }
+
+    header nav ul a {
+        padding: 0.6rem 0;
+    }
+
+    .footer-links li {
+        margin-bottom: 0;
+    }
+
+    .footer-links a,
+    .footer-mail {
+        display: inline-block;
+        padding: 0.6rem 0;
+    }
+
+    .btn {
+        padding: 0.9rem 1.9rem;
+    }
+}
+
+/* Téléphone tenu en paysage : l'en-tête ne reste plus collé en haut (trop d'espace perdu) */
+@media (max-height: 480px) and (orientation: landscape) {
+    header {
+        position: static;
+    }
 }
