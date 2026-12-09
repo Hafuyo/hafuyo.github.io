@@ -51,11 +51,12 @@
             <h1>Contacter Flexarion</h1>
             <p>Une question sur notre studio, une demande d'interview ou un partenariat ? Écrivez-nous directement.</p>
 
-            <form action="https://formsubmit.co/flexarion-aix@protonmail.com" method="post" class="contact-form">
-                <!-- Réglages FormSubmit : objet du mail, mise en forme, anti-spam (champ piège invisible) -->
-                <input type="hidden" name="_subject" value="Nouveau message depuis le site Flexarion">
-                <input type="hidden" name="_template" value="table">
-                <input type="text" name="_honey" value="" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+            <form action="https://api.web3forms.com/submit" method="post" class="contact-form">
+                <!-- Réglages Web3Forms : clé d'accès (publique), objet du mail, anti-spam (case piège invisible) -->
+                <input type="hidden" name="access_key" value="fc4c10a2-2980-4c3d-ae95-17ba99cb6e04">
+                <input type="hidden" name="subject" value="Nouveau message depuis le site Flexarion">
+                <input type="hidden" name="from_name" value="Site Flexarion">
+                <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
 
                 <div class="form-group">
                     <label for="nom">Votre nom ou média</label>
@@ -71,7 +72,7 @@
                 </div>
                 <button type="submit" class="btn">Envoyer le message</button>
                 <p class="form-status" role="status" aria-live="polite"></p>
-                <p class="form-note">Vos données servent uniquement à répondre à votre message. Elles transitent par le service d'envoi FormSubmit.</p>
+                <p class="form-note">Vos données servent uniquement à répondre à votre message. Elles transitent par le service d'envoi Web3Forms.</p>
             </form>
         </section>
 
