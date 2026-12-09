@@ -6,15 +6,29 @@
 
     /* ---------- 1. Hexagone glissant dans le menu + navigation active + menu hamburger ---------- */
     const menu = document.querySelector('header nav ul');
-    let activeLink = menu && menu.querySelector('a.active');
+    // Page courante déduite de l'URL (le HTML marque « Accueil » comme actif sur toutes les pages)
+    const pageName = (p) => (p.split('/').pop() || 'index').replace(/\.html?$/i, '') || 'index';
+    const currentPage = pageName(location.pathname);
+    let activeLink = null;
+    if (menu) {
+        const links = [...menu.querySelectorAll('a')];
+        activeLink = links.find((a) => pageName((a.getAttribute('href') || '').split(/[?#]/)[0]) === currentPage) || null;
+        links.forEach((a) => {
+            const on = a === activeLink;
+            a.classList.toggle('active', on);
+            if (on) a.setAttribute('aria-current', 'page');
+            else a.removeAttribute('aria-current');
+        });
+    }
     if (menu) {
         const hex = document.createElement('span');
         hex.className = 'nav-hex no-anim';
         hex.setAttribute('aria-hidden', 'true');
         menu.append(hex);
+        if (!activeLink) hex.style.display = 'none';
 
         const moveTo = (link) => {
-            if (!link) return;
+            if (!link || !activeLink) return;
             const x = link.offsetLeft + link.offsetWidth / 2 - 4;
             const y = link.offsetTop + link.offsetHeight + 2;
             hex.style.transform = `translate(${x}px, ${y}px)`;
@@ -49,6 +63,7 @@
             if (!menu.contains(e.relatedTarget)) moveTo(activeLink);
         });
         window.addEventListener('resize', () => moveTo(activeLink));
+        window.addEventListener('load', () => moveTo(activeLink));
     }
 
     const navToggle = document.querySelector('.nav-toggle');
@@ -136,7 +151,11 @@
     let resizeTimer;
     window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(drawSky, 200);
+        resizeTimer = setTimeout(() => {
+            // Sur mobile, la barre d'adresse ne change que la hauteur : inutile de tout redessiner
+            if (window.innerWidth === w && Math.abs(window.innerHeight - h) < 150) return;
+            drawSky();
+        }, 200);
     });
 
     /* Étoiles filantes : la boucle d'animation ne tourne que pendant le passage */
@@ -230,7 +249,7 @@
                         <stop offset="0.5" stop-color="#38bdf8"/>
                         <stop offset="1" stop-color="#4c3a9a"/>
                     </linearGradient>
-                    <filter id="ship-glow" x="-20%" y="-20%" width="140%" height="140%">
+                    <filter id="ship-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="180" height="70">
                         <feGaussianBlur stdDeviation="2" result="blur"/>
                         <feMerge>
                             <feMergeNode in="blur"/>
@@ -274,7 +293,7 @@
     const ship = { x: 0, y: 0, w: 170, h: 66, angle: 0, speed: 90, targetSpeed: 90, cooldown: 1,
                    tx: 0, ty: 0, retarget: 0, phase: Math.random() * 10 };
     function shipSize() {
-        ship.w = window.innerWidth < 700 ? 105 : 170;
+        ship.w = window.innerWidth <= 700 ? 105 : 170;
         ship.h = ship.w * 70 / 180;
     }
     // Choisit un nouveau point de passage au hasard, dans la zone visible
@@ -610,6 +629,9 @@
         const lower = 'abcdefghijklmnopqrstuvwxyz0123456789';
         const fixed = /[\s:'’\-—&.,!?]/;
         const duration = 900, swapEvery = 60;
+        const box = title.getBoundingClientRect();
+        title.style.width = `${box.width}px`;
+        title.style.minHeight = `${box.height}px`;
         title.setAttribute('aria-label', finalText);
         const span = document.createElement('span');
         span.setAttribute('aria-hidden', 'true');
@@ -634,7 +656,12 @@
                 span.textContent = out;
             }
             if (progress < 1) requestAnimationFrame(decode);
-            else { title.textContent = finalText; title.removeAttribute('aria-label'); }
+            else {
+                title.textContent = finalText;
+                title.removeAttribute('aria-label');
+                title.style.width = '';
+                title.style.minHeight = '';
+            }
         })(start);
     }
 
@@ -655,5 +682,48 @@
     items.forEach((el) => {
         el.classList.add('reveal');
         observer.observe(el);
+    });
+})();
+
+/* ===== Formulaire de contact : envoi via FormSubmit sans quitter la page =====
+   Sans JavaScript, le formulaire reste fonctionnel (envoi classique vers FormSubmit). */
+(() => {
+    const form = document.querySelector('.contact-form');
+    if (!form) return;
+    const status = form.querySelector('.form-status');
+    const button = form.querySelector('button[type="submit"]');
+    const mail = 'flexarion-aix@protonmail.com';
+
+    const show = (text, kind) => {
+        status.className = `form-status is-${kind}`;
+        status.textContent = text;
+    };
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        button.disabled = true;
+        status.className = 'form-status';
+        status.textContent = 'Envoi en cours…';
+        try {
+            const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+                method: 'POST',
+                headers: { Accept: 'application/json' },
+                body: new FormData(form)
+            });
+            const data = await res.json();
+            if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Échec');
+            form.reset();
+            show('Merci ! Votre message a bien été envoyé, nous vous répondrons rapidement.', 'ok');
+        } catch (err) {
+            status.className = 'form-status is-error';
+            status.textContent = "L'envoi a échoué. Écrivez-nous directement à ";
+            const a = document.createElement('a');
+            a.href = `mailto:${mail}`;
+            a.textContent = mail;
+            status.append(a, '.');
+        } finally {
+            button.disabled = false;
+        }
     });
 })();

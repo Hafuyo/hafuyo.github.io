@@ -43,3 +43,45 @@
     border-color: var(--accent-color);
     box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
 }
+
+/* Retour d'envoi et mention de confidentialité */
+.form-status {
+    margin: 1rem 0 0;
+    padding: 0.7rem 0.9rem;
+    border-left: 3px solid var(--accent-color);
+    background-color: var(--bg-color);
+}
+
+.form-status:empty {
+    display: none;
+}
+
+.form-status.is-ok {
+    border-left-color: #4ade80;
+}
+
+.form-status.is-error {
+    border-left-color: #f87171;
+}
+
+.form-status a {
+    color: var(--accent-color);
+}
+
+.form-note {
+    margin: 1rem 0 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.contact-form .btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Petits téléphones : moins de marge intérieure pour garder des champs confortables */
+@media (max-width: 420px) {
+    .contact-form {
+        padding: 1.4rem;
+    }
+}
