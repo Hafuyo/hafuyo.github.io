@@ -534,7 +534,7 @@ public class JeuPanel extends JPanel implements ActionListener, KeyListener {
             g2d.drawString(String.format("%s (%.1fs)", vaisseauActif.nomUlt, secondesRestantes), 220, 75);
         } else if (superPouvoir.estPret()) {
             g2d.setColor(Color.YELLOW);
-            g2d.drawString("PRÊT !", 220, 75);
+            g2d.drawString("PRET !", 220, 75);
         }
 
         g2d.setColor(Color.LIGHT_GRAY);
